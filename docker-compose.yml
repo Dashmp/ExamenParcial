@@ -1,0 +1,32 @@
+version: '3.8'
+#Autor: Dilan Salazar
+#Fecha: 2025-06-12
+#Descripción: Esta clase se encarga de crear el contenedor MySQL en Docker
+services:
+  # Definición del servicio de base de datos
+  mysql_db:
+    # Usa la imagen oficial de MySQL versión 8.0
+    image: mysql:8.0
+
+    # Nombre que tendrá el contenedor en Docker para identificarlo fácilmente
+    container_name: examenparcial_mysql
+
+    # Mapeo de puertos:
+    # El puerto 3307 de tu PC (Host) redirige al 3306 del contenedor.
+    # IMPORTANTE: En tu Java/DBeaver debes conectarte a localhost:3307
+    ports:
+      - "3307:3306"
+
+    # Variables de entorno para configuración inicial segura
+    environment:
+      MYSQL_ROOT_PASSWORD: root  # Contraseña del usuario root
+      MYSQL_DATABASE: ExamenParcial # Crea esta base de datos automáticamente al iniciar
+
+    # Volúmenes para persistencia o inicialización
+    # Aquí copias tu script SQL local dentro del contenedor para que se ejecute al inicio
+    # Esto cumple con el requisito de tener un script de creación de tablas [cite: 56]
+    volumes:
+      - ./ExamenParcial.sql:/docker-entrypoint-initdb.d/ExamenParcial.sql
+
+    # Si el contenedor falla, intenta reiniciarlo automáticamente
+    restart: always
